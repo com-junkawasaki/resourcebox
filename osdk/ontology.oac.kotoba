@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/resourcebox
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.resourceboxontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/resourcebox")
+  (:iri-base "https://itonami.cloud/ns/resourcebox-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :resourcebox-ontology/ResourceDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resourcebox-ontology/entityId)
+    (:required [:resourcebox-ontology/entityId :resourcebox-ontology/iri :resourcebox-ontology/label :resourcebox-ontology/version :resourcebox-ontology/isActive :resourcebox-ontology/lastModified])
+    (:invariant "Every ResourceDefinition must have a unique IRI and at least one associated ShapeSpecification.")
+    (:meaning "S-form specification for RDF resource type definitions"))
+
+  (class :resourcebox-ontology/OntologyClass
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resourcebox-ontology/entityId)
+    (:required [:resourcebox-ontology/entityId :resourcebox-ontology/classIri :resourcebox-ontology/displayName :resourcebox-ontology/subClassOf :resourcebox-ontology/isAbstract :resourcebox-ontology/created])
+    (:invariant "An OntologyClass must not form a circular subClassOf chain.")
+    (:meaning "S-form specification for OWL class hierarchy"))
+
+  (class :resourcebox-ontology/PropertyDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resourcebox-ontology/entityId)
+    (:required [:resourcebox-ontology/entityId :resourcebox-ontology/propertyIri :resourcebox-ontology/rangeType :resourcebox-ontology/minCardinality :resourcebox-ontology/maxCardinality :resourcebox-ontology/isFunctional])
+    (:invariant "minCardinality must be less than or equal to maxCardinality when both are defined.")
+    (:meaning "S-form specification for RDF property constraints"))
+
+  (class :resourcebox-ontology/ShapeSpecification
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resourcebox-ontology/entityId)
+    (:required [:resourcebox-ontology/entityId :resourcebox-ontology/shapeIri :resourcebox-ontology/targetClass :resourcebox-ontology/validationLevel :resourcebox-ontology/isActive :resourcebox-ontology/lastValidated])
+    (:invariant "A ShapeSpecification must target exactly one OntologyClass.")
+    (:meaning "S-form specification for SHACL Core validation shapes"))
+
+  (class :resourcebox-ontology/InferenceRule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resourcebox-ontology/entityId)
+    (:required [:resourcebox-ontology/entityId :resourcebox-ontology/ruleType :resourcebox-ontology/premiseIri :resourcebox-ontology/conclusionIri :resourcebox-ontology/confidence :resourcebox-ontology/isEnabled])
+    (:invariant "An InferenceRule must have a valid premiseIri and conclusionIri that resolve within declared namespaces.")
+    (:meaning "S-form specification for RDFS/OWL Lite inference rules"))
+
+  (class :resourcebox-ontology/NamespaceDeclaration
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :resourcebox-ontology/entityId)
+    (:required [:resourcebox-ontology/entityId :resourcebox-ontology/prefix :resourcebox-ontology/namespaceIri :resourcebox-ontology/isDefault :resourcebox-ontology/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An RDF namespace prefix declaration used across ontology definitions."))
+
+  (relation :resourcebox-ontology/definesProperty
+    (:from :resourcebox-ontology/OntologyClass)
+    (:to :resourcebox-ontology/PropertyDefinition)
+    (:foreign-key :resourcebox-ontology/entityId))
+
+  (relation :resourcebox-ontology/constrainsResource
+    (:from :resourcebox-ontology/ShapeSpecification)
+    (:to :resourcebox-ontology/ResourceDefinition)
+    (:foreign-key :resourcebox-ontology/entityId))
+
+  (relation :resourcebox-ontology/appliesInference
+    (:from :resourcebox-ontology/InferenceRule)
+    (:to :resourcebox-ontology/OntologyClass)
+    (:foreign-key :resourcebox-ontology/entityId))
+
+  (relation :resourcebox-ontology/declaresNamespace
+    (:from :resourcebox-ontology/ResourceDefinition)
+    (:to :resourcebox-ontology/NamespaceDeclaration)
+    (:foreign-key :resourcebox-ontology/entityId))
+
+  (relation :resourcebox-ontology/validatesShape
+    (:from :resourcebox-ontology/ShapeSpecification)
+    (:to :resourcebox-ontology/OntologyClass)
+    (:foreign-key :resourcebox-ontology/entityId))
+
+  (cross-relation :resourcebox-ontology/resourceboxOntologyToRepositoryAnchor
+    (:from :resourcebox-ontology/ResourceDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :resourcebox-ontology/repositoryAnchorId))
+
+  (cross-relation :resourcebox-ontology/resourceboxOntologyToCanonicalParent
+    (:from :resourcebox-ontology/ResourceDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :resourcebox-ontology/canonicalTargetId))
+
+  (action :resourcebox-ontology/register-resource-definition
+    (:target :resourcebox-ontology/ResourceDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new TypeBox-inspired RDF resource definition into the ontology."))
+
+  (action :resourcebox-ontology/promote-ontology-class
+    (:target :resourcebox-ontology/OntologyClass)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Promotes a draft class to an active OWL class with full RDFS closure."))
+
+  (action :resourcebox-ontology/validate-shape-specification
+    (:target :resourcebox-ontology/ShapeSpecification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs SHACL Core validation against all linked resource definitions."))
+
+  (action :resourcebox-ontology/enable-inference-rule
+    (:target :resourcebox-ontology/InferenceRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates an inference rule for RDFS/OWL Lite reasoning."))
+
+  (action :resourcebox-ontology/deprecate-property-definition
+    (:target :resourcebox-ontology/PropertyDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a property definition as deprecated and removes it from active shapes."))
+
+)

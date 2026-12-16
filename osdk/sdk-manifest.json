@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-resourcebox-v1",
+  "ontologyApiName": "comJunkawasakiResourcebox",
+  "ontologySha256": "cbc56ab772e57a9146558128301cc4b81874db2b3292020224c8783d65624295",
+  "ontologyMetadataSha256": "7aad0ffdc0e9071d59917c66790bef5caf87b46e6c64f5031ff8004769321ec0",
+  "sdkTreeSha256": "e16879f767731145d1f58a03fc2247a81f8c2b750123b6227f45341058fb63c4",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2a9a8c24b0ba03ff0117353f1c280cf7a00d8ce34c92d1d60d6cc3271e853176"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a546eed24e0b638aaf751192ffa42f2c72b59ae80110fcc7fd9a9125d9d41f4d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "03ae11ebe20839f8fbe7eb07f56ce88297828cf9799eb9635eff991b71b1adac"
+    },
+    {
+      "path": "sdk/ontology/actions/deprecatePropertyDefinition.ts",
+      "sha256": "b61922441b19b69fbad7dd2366c4a9f5e8b8e42ee7bdaa14edd7223df00d793f"
+    },
+    {
+      "path": "sdk/ontology/actions/enableInferenceRule.ts",
+      "sha256": "376f83c3f5dcd45d555e22ce6b305cfd63726505c6f7fe684344e460d1880300"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteOntologyClass.ts",
+      "sha256": "b16670d4fc2c1be7c22eb66366062f051381e5f765ad281d888f55a177deaa23"
+    },
+    {
+      "path": "sdk/ontology/actions/registerResourceDefinition.ts",
+      "sha256": "295c0871d9d67ad5655c47b56efd92666d9450731799b7ba270a3736af34bffa"
+    },
+    {
+      "path": "sdk/ontology/actions/validateShapeSpecification.ts",
+      "sha256": "55b89cbec589c56328727a50a2b33fb90a280646e13d9005e54313bb766ef1ac"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1ba21f32e1858fed9b3c17e321941418529af1b673eb3f3220eb6dbcb836f186"
+    },
+    {
+      "path": "sdk/ontology/objects/InferenceRule.ts",
+      "sha256": "964642f793a94f93e297d8f5a05bc59648b5230b4f7778154e89d1ba5ceaac34"
+    },
+    {
+      "path": "sdk/ontology/objects/NamespaceDeclaration.ts",
+      "sha256": "7ab2dea10fba463e9e5191891ffa8551a7996b71190677e8a48b65a452a7b94c"
+    },
+    {
+      "path": "sdk/ontology/objects/OntologyClass.ts",
+      "sha256": "74b0a95d0ad1b2bd5133e037649f6560f3e23da41611e4760adad7a2c9bc0123"
+    },
+    {
+      "path": "sdk/ontology/objects/PropertyDefinition.ts",
+      "sha256": "1f7451cb7dc9616a6d10901d52ac00ccc9c0d023aca8e93eebd10bc16f44aebd"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "a7476b9c034860cba54b4e50a60dfd429bc372a6f64fc1236dd1de7702b4ad44"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceDefinition.ts",
+      "sha256": "c3694db8752a2bd82c19c73cf0c8f562a5ab17845bc3e221f1722dacf8fbd21f"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "22893af0e6f0068da65eb7c8c289158da9e86977d505e7769a06a71c53c0fdab"
+    },
+    {
+      "path": "sdk/ontology/objects/ShapeSpecification.ts",
+      "sha256": "06923455d012f5c3a9bbff869e43088a1699a65fde1a2ebc113b62e923de8dc7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
