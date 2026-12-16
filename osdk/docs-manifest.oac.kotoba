@@ -1,0 +1,144 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/resourcebox
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.resourceboxontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/resourcebox")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 22)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path ".changeset/README.md")
+    (:md/role :readme)
+    (:md/bytes 510)
+    (:md/sha256 "bf33c79d7e0477dcad0e0b98c8d364db6fdb794d62ef68b6153d61e868b3bdf0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path ".changeset/jsonld-rpc-integration.md")
+    (:md/role :doc)
+    (:md/bytes 284)
+    (:md/sha256 "fa0ff41549175b57e28150e98b72613d87b9901f7f777fa9fe8063510b358777"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path ".changeset/rdfxml-import.md")
+    (:md/role :doc)
+    (:md/bytes 234)
+    (:md/sha256 "ff743e1423405171d5c2443aecf68c4b1cd1d2756394077a7d4b205d39f166f6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "CHANGELOG.md")
+    (:md/role :doc)
+    (:md/bytes 6761)
+    (:md/sha256 "5b5af2bb2461163a7eb112494fdff5627bf2dd9567bb0cb9ccce453322e216c4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 17261)
+    (:md/sha256 "5dd1a20d4f678dc4362ce7416da6cfe1b191c7834bd438c588930337df21e860"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/README.md")
+    (:md/role :readme)
+    (:md/bytes 992)
+    (:md/sha256 "7d55aa6b3c93a72c2aa64330d7fc043b75fe81b864d5b66f40ac0b583b62e043"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/src/content/docs/examples/basic.md")
+    (:md/role :doc)
+    (:md/bytes 5033)
+    (:md/sha256 "364c785a133880ad0077209e6441cf80c08e46c8fb810bfaa030ec0349ac69df"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/src/content/docs/guides/example.md")
+    (:md/role :doc)
+    (:md/bytes 374)
+    (:md/sha256 "515d9abd750ee638417af4bd384e0da8a506fb0b8dfe495c0d7bfc4ea7bb71e0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/src/content/docs/installation.md")
+    (:md/role :doc)
+    (:md/bytes 1489)
+    (:md/sha256 "9247f424efa3d95228ec7563a32e7ded64545449026ef8f3beb13a81cbdee010"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "docs/src/content/docs/introduction.md")
+    (:md/role :doc)
+    (:md/bytes 4078)
+    (:md/sha256 "e8dfe87570d15365637cdee3ec6a331f5747381a991ec184bcaa9ea6cb0bf65d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "docs/src/content/docs/migration/from-0-3.md")
+    (:md/role :doc)
+    (:md/bytes 6407)
+    (:md/sha256 "d5229dc9b46cb19446d2f65b9bf3729c8282117e72186640d2e25bbb7890bdb0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "docs/src/content/docs/onto/overview.md")
+    (:md/role :doc)
+    (:md/bytes 4919)
+    (:md/sha256 "4925e0f63daae2778982c4f9ffb742e832d51c5a888b5bdb60993a6c13669106"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "docs/src/content/docs/philosophy.md")
+    (:md/role :doc)
+    (:md/bytes 6883)
+    (:md/sha256 "7ee8055d64ac6a4069ecc54192ba06cc86e6cd92aabdd142213918c7677b83ce"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "docs/src/content/docs/quick-start.md")
+    (:md/role :doc)
+    (:md/bytes 5549)
+    (:md/sha256 "16ad50bf19fabac93a2c65640d3f3dbe9a7f961b0a84e3dc7b2192ecd8b94d23"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "docs/src/content/docs/reference/example.md")
+    (:md/role :doc)
+    (:md/bytes 422)
+    (:md/sha256 "f8934524ab1ed892e08c8b462c9965554a04f04634ea3992de134a2d0027b162"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "docs/src/content/docs/resource/overview.md")
+    (:md/role :doc)
+    (:md/bytes 4738)
+    (:md/sha256 "05371a9219121586fbdf18ceb6e253ee0356a2e520fbb4b898fe545565cfd69f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "docs/src/content/docs/shape/overview.md")
+    (:md/role :doc)
+    (:md/bytes 6003)
+    (:md/sha256 "d7110c85d88cb334a58a9b637f4aa2ed652e65c77e85dea921e609f39ab654cb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "examples/cli-demo/README.md")
+    (:md/role :readme)
+    (:md/bytes 579)
+    (:md/sha256 "f287ab20c16972320d7d9df8f1828dc746447b61bbddc75eef76a16ff0d51e55"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "examples/comunica-sparql/README.md")
+    (:md/role :readme)
+    (:md/bytes 1626)
+    (:md/sha256 "cedfad2384f829b997600a027e25d5f9380a2f51354295eaa733e18547266d1b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "examples/graphdb-public/README.md")
+    (:md/role :readme)
+    (:md/bytes 557)
+    (:md/sha256 "f9efa9f26c8bd82feb4a3322cb3d4813b7996b96df16fbe6430e0e8bfde215ab"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "examples/neptune-vpc-proxy/README.md")
+    (:md/role :readme)
+    (:md/bytes 2108)
+    (:md/sha256 "92f9353e3fead5e0847fc6150bb939d4c37162a13a5f9a2d1c0be0a5b8473ef3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "examples/stardog-basic-auth/README.md")
+    (:md/role :readme)
+    (:md/bytes 745)
+    (:md/sha256 "c9024c99d09f5641c7bd376d7564c05cb717be4e306a428c3e7c291a76c8e05e"))
+
+)
